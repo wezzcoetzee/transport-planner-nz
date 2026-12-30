@@ -35,7 +35,7 @@ What AT Mobile and Google Maps transit cannot truthfully claim:
 
 - Afternoon ritual: the commuter works in other apps; the menu bar countdown changes state at 10 minutes out and at the leave time.
 - Staged notifications (default 10 min, 5 min, now) with Next, Not today and Going actions; each replaces the last.
-- At the leave time, a panel under the menu bar waits until answered and follows realtime changes to that bus.
+- At the leave time, a panel under the menu bar waits until answered or until the plan moves to another bus, and follows realtime changes to that bus.
 - Settings is a one-time setup: office and home by address search, ideal leave time and window, transfers, stop buffer, search radius, walking pace, excluded stops, optional AT key.
 - First launch downloads and imports the timetable; until it can plan, an Apple Maps transit estimate stands in.
 
