@@ -140,7 +140,7 @@ The app writes local diagnostic logs containing journey summaries, stops, times,
 
 Issues and pull requests are welcome. Describe the problem, include reproducible steps, and run the synthetic tests before submitting a code change. Use invented locations and placeholder credentials in examples. Review the staged diff for personal data, secrets, and generated files before committing. Do not attach preferences, raw logs, or screenshots containing addresses or keys.
 
-The generated Xcode project is intentionally ignored; update `project.yml` and regenerate it with XcodeGen. `PRODUCT.md` and `DESIGN.md` describe the product and interface conventions.
+The generated Xcode project is intentionally ignored; update `project.yml` and regenerate it with XcodeGen. [`ARCHITECTURE.md`](ARCHITECTURE.md) explains how the app fits together. `PRODUCT.md` and `DESIGN.md` describe the product and interface conventions.
 
 ## License
 
