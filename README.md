@@ -12,10 +12,10 @@ macOS menu bar app that tells you when to walk out of the office so you arrive a
 ## What it does
 
 - Downloads the public Auckland Transport GTFS timetable (no API key) into a local SQLite database, and once that copy is six days old, checks hourly and re-downloads when AT publishes a new file.
-- Finds every direct and one-transfer journey from stops near your office to stops near home, within the window you are happy to leave in.
+- Finds direct and one-transfer journeys from stops near your office to stops near home, within the window you are happy to leave in.
 - Picks the journey closest to your ideal leave time, weighing travel time and transfers, and shows a countdown in the menu bar. The countdown turns orange 10 minutes out and red at the leave time.
 - Sends staged notifications (default 10 min, 5 min, now) for one bus inside the leave window, with "Next" and "Not today" actions, plus "Going" from 10 minutes out. Each reminder replaces the last, and answering clears them. A missed bus gets one notice and a single "leave now" for the next; a second miss goes quiet.
-- At the leave time (with the Now reminder on and you at the office), shows a panel under the menu bar that stays until you answer Going, Next or Not today. It follows realtime changes to that bus while it is open.
+- At the leave time (with the Now reminder on and you at the office), shows a panel under the menu bar that stays until you answer Going, Next or Not today, or the plan moves to another bus (such as once this one has left), or you leave the office. It follows realtime changes to that bus while it is open.
 - Uses the Mac's location to stay quiet away from the office: no countdown, notifications or panel at home. Without location access it reminds you anywhere.
 - Warns in the popover when notifications are not allowed, hidden, or set to vanishing banners, with a Fix button.
 - Optionally applies live delays and cancellations from the AT Realtime API if you paste a free developer key.
@@ -62,9 +62,9 @@ To package a disk image for installing on another Mac:
 ./scripts/build-dmg.sh [version]   # writes dist/NZTransportPlanner-<version>.dmg and .zip
 ```
 
-The build is ad-hoc signed, not notarised. On first open, right-click the app and choose Open, or allow it under System Settings > Privacy & Security.
+The build is ad-hoc signed, not notarised. On first open, allow it as described under [Install](#install).
 
-Pull requests and pushes to `main` run `swift format lint --strict` and the tests through the [shared macOS CI workflow](https://github.com/wezzcoetzee/.github/blob/main/.github/workflows/macos-ci.yml). Run `swift format format -i -r .` to fix formatting before pushing.
+Pull requests and pushes to `main` run `swift format lint --strict` and the tests through the [shared macOS CI workflow](https://github.com/wezzcoetzee/.github/blob/main/.github/workflows/macos-ci.yml); both are skipped when only Markdown, `docs/`, the license or ignore files change. Run `swift format format -i -r .` to fix formatting before pushing.
 
 To publish a release, push a version tag:
 

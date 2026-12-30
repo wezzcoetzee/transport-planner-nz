@@ -96,7 +96,7 @@ stateDiagram-v2
     Settled --> Open: "Undo"
 ```
 
-A new day resets everything. All of this is in memory only, so restarting the app forgets "Going", "Not today", skipped buses and which reminders were sent.
+"Undo" leaves the schedule where it was, so reminders already sent are not sent again. A new day resets everything. All of this is in memory only, so restarting the app forgets "Going", "Not today", skipped buses and which reminders were sent.
 
 ## Boundaries and constraints
 
@@ -111,6 +111,7 @@ A new day resets everything. All of this is in memory only, so restarting the ap
 | A boarding with a direct journey is never considered for a transfer. | A transfer is never offered from that boarding, even if it would get home sooner. |
 | Dominated journeys are pruned before realtime and "Next" are applied. | A cancelled or skipped bus does not bring back an option it had pruned. |
 | Realtime covers the first bus only. A delay that breaks the transfer drops the journey. | The second bus's times and cancellations are shown as timetabled. |
+| Every non-optional field of `AppSettings` must be present in the saved JSON. A new one needs a decoder that tolerates its absence; a default value on the property is not enough. | `SettingsStore.load` fails to decode and returns empty settings, so the user loses their commute. |
 | An unknown location counts as at the office. Away from it, the reminder schedule does not advance. | Users without location access get no reminders, or reminders are used up unseen. |
 | If the timetable says no bus is left, show that. Estimate from Apple Maps only when the timetable cannot plan, and only for today. | The app invents a bus, often tomorrow's. |
 | Permission prompts wait until the app has launched and both places are set. | Asking too early fails without a prompt. |
