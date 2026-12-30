@@ -64,7 +64,7 @@ To package a disk image for installing on another Mac:
 
 The build is ad-hoc signed, not notarised. On first open, allow it as described under [Install](#install).
 
-Pull requests and pushes to `main` run `swift format lint --strict` and the tests through the [shared macOS CI workflow](https://github.com/wezzcoetzee/.github/blob/main/.github/workflows/macos-ci.yml); both are skipped when only Markdown, `docs/`, the license or ignore files change. Run `swift format format -i -r .` to fix formatting before pushing.
+Pull requests run `swift format lint --strict` and the tests through the [shared macOS CI workflow](https://github.com/wezzcoetzee/.github/blob/main/.github/workflows/macos-ci.yml); both are skipped when only Markdown, `docs/`, the license or ignore files change. Run `swift format format -i -r .` to fix formatting before pushing.
 
 To publish a release, push a version tag:
 
